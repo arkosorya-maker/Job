@@ -36,12 +36,20 @@ export default function AdminCVsPage() {
 
         if (sbError) {
           console.error("Fetch error:", sbError);
-          setError(sbError.message);
+          let msg = sbError.message;
+          if (msg.includes("Failed to fetch")) {
+            msg = "هەڵەی پەیوەندی: دڵنیابەرەوە کە Supabase بە ڕاستی کۆنفیگەر کراوە.";
+          }
+          setError(msg);
         } else {
           setApplications(data || []);
         }
       } catch (err: any) {
-        setError(err.message || "کێشەیەک ڕوویدا لە کاتی هێنانی زانیارییەکان");
+        let msg = err.message || "کێشەیەک ڕوویدا لە کاتی هێنانی زانیارییەکان";
+        if (msg.includes("Failed to fetch")) {
+          msg = "هەڵەی پەیوەندی: کێشە هەیە لە گەیشتن بە داتابەیس (Supabase).";
+        }
+        setError(msg);
       } finally {
         setLoading(false);
       }

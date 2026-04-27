@@ -92,7 +92,7 @@ export function SmartWizardForm({ jobId, jobTitle }: { jobId?: string; jobTitle?
         console.error("Supabase Error Details:", sbError);
         let msg = sbError.message;
         if (sbError.message.includes('Row level security')) {
-          msg = "کێشەی RLS: تکایە لە سیتینگی Supabase خشتەی applications بکە بە Enable برای Anon/Public.";
+          msg = "کێشەی RLS: تکایە لە سیتینگی Supabase خشتەی applications بکە بە 'Enable' بۆAnon/Public.";
         } else if (sbError.message.includes('null value in column "candidate_id"')) {
           msg = "کێشەی داتابەیس: ستوونی candidate_id ڕێگە نادات بە بەتاڵی بمێنێتەوە. تکایە لە DB بیکە بە Nullable.";
         }
@@ -103,7 +103,11 @@ export function SmartWizardForm({ jobId, jobTitle }: { jobId?: string; jobTitle?
       }
     } catch (e: any) {
       console.error("Catch block error:", e);
-      setError(e.message || "هەڵەیەکی نەزانراو ڕوویدا");
+      let errorMsg = e.message || "هەڵەیەکی نەزانراو ڕوویدا";
+      if (errorMsg.includes("Failed to fetch")) {
+        errorMsg = "هەڵەی پەیوەندی (Failed to fetch): تکایە دڵنیابەرەوە کە کلیلی Supabase و URL بە ڕاستی دانراون و ئینتەرنێتت هەیە.";
+      }
+      setError(errorMsg);
     } finally {
       setIsSubmitting(false);
     }
